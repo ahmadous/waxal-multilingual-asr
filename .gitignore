@@ -1,0 +1,31 @@
+# Données compétition (téléchargeables depuis Zindi / HuggingFace — non redistribuées)
+data/*.csv
+
+# Sorties / soumissions
+submission*.csv
+outputs/
+*.log
+
+# Modèles / checkpoints
+*.safetensors
+*.bin
+*.pt
+checkpoints/
+gemma3n-asr-*/
+mms-asr-*/
+
+# Secrets — ne JAMAIS committer
+*token*
+*.key
+kaggle.json
+.env
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS
+.DS_Store
