@@ -14,8 +14,24 @@ Système de reconnaissance vocale (ASR) multilingue pour trois langues bantoues 
 
 | Étape | Modèle | Score public | Notes |
 |------|--------|--------------|-------|
-| Baseline | `facebook/mms-1b-all` zero-shot (adaptateurs par langue) | **0.7290** | Pipeline de soumission validé |
-| À venir | CTC multilingue joint + DoRA + KenLM | — | Voir *Feuille de route* |
+| Baseline | `facebook/mms-1b-all` zero-shot | **0.7290** | Pipeline de soumission validé |
+| Fine-tuning | `w2v-BERT-2.0` + DoRA (joint CTC) | en cours | Pipeline validé end-to-end (smoke test OK) |
+| Fine-tuning | `mms-300m` + DoRA (joint CTC) | à lancer | Variante jumelle (Cissokho) |
+
+## Notebooks (répartition équipe)
+
+> ⚠️ Collaboration = **équipe Zindi obligatoire** (max 4). Partager du code/soumissions
+> hors équipe = disqualification. Formez l'équipe avant toute soumission.
+
+| Notebook | Encodeur | Méthode | Assigné |
+|---|---|---|---|
+| `01_baseline_mms_submission.ipynb` | MMS-1B (zero-shot) | inférence directe | ✅ fait (0.7290) |
+| `02_finetune_w2vbert_ctc.ipynb` | w2v-BERT-2.0 (600M) | DoRA, joint CTC | papa |
+| `03_finetune_mms300m_ctc.ipynb` | mms-300m | DoRA, joint CTC | Cissokho |
+
+Pipeline commun (débuggé) : vocab graphème unifié · streaming interleavé lin/sna/lug ·
+DoRA r=32/α=64 · éval WER/CER · inférence + soumission. Pour le vrai run :
+`SMOKE_TEST=False` + **Save Version / Commit** (session interactive Kaggle instable).
 
 ## Données
 
